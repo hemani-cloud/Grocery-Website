@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Nunito Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+         * {
+  box-sizing: border-box;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+  background: #fff;
+}
+
+/* LOGO */
+.logo img {
+  width: 120px;
+}
+
+/* CENTER */
+.center {
+  flex: 1;
+  margin: 0 40px;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 50px 14px 20px;
+  border-radius: 40px;
+  border: none;
+  background: #57b957;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #fff;
+}
+
+.search-box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #57b957;
+  padding: 8px;
+  border-radius: 50%;
+}
+.profile-menu {
+  position: relative;
+  display: inline-block;
+  
+}
+
+.profile-toggle {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.profile-toggle img{
+    width: 80px;
+}
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 30px;
+  background-color: #4caf50;
+  color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 300px;
+  z-index: 1000;
+}
+
+.dropdown-list a {
+  display: block;
+  font-size: 1.5rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color:white;
+  border-bottom: 1px solid #eee;
+}
+/* MENU */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.menu a.active {
+  color: #57b957;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.right i {
+  font-size: 20px;
+  cursor: pointer;
+}
+.header1 {
+  padding: 20px;
+  text-align: right;
+}
+
+/* BELL */
+.bell {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* NOTIFICATION BOX */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 550px;
+  background: #4CAF50;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 1001;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification ul {
+  margin-top: 15px;
+}
+
+.notification li {
+  margin-bottom: 10px;
+}
+
+/* CLOSE BUTTON */
+.close {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: none;
+  z-index: 1000;
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .center {
+    margin: 20px 0;
+  }
+}
+
+.steps {
+  background: #4CAF50;
+  padding: 15px;
+  text-align: center;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.steps span {
+  margin: 0 25px;
+  opacity: 0.6;
+}
+
+.steps .active {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.checkout-container {
+  display: flex;
+  gap: 30px;
+}
+
+/* CART */
+.cart {
+  width: 65%;
+}
+
+.cart-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  background: #4CAF50;
+  color: #000;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  align-items: center;
+  border: 1px solid #ccc;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.cart-item img {
+  width: 60px;
+}
+
+.qty {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.qty button {
+  padding: 5px 10px;
+}
+
+/* ACTIONS */
+.cart-actions {
+  margin-top: 20px;
+}
+
+.cart-actions input {
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.cart-actions .green {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  margin-left: 10px;
+}
+
+.cart-actions a {
+  color: orange;
+  display: inline-block;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+/* SUMMARY */
+.summary {
+  width: 35%;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.summary p, .summary h4 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.checkout-btn {
+  background: black;
+  color: white;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+/* FOOTER */
+.footer {
+  background: #f7a400;
+  color: #000;
+  padding: 40px 60px 20px;
+}
+
+/* TOP */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* LEFT */
+.footer-left {
+  max-width: 220px;
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: 15px;
+}
+
+.follow {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* SOCIAL */
+.social {
+  display: flex;
+  gap: 12px;
+}
+
+.social i {
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* COLUMNS */
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.footer-col p {
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-top {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-left {
+    align-items: center;
+  }
+
+  .social {
+    justify-content: center;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" alt="The Market">
+        </div>
+
+        <!-- CENTER -->
+        <div class="center">
+            <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <nav class="menu">
+            <a href="Home.html">Home</a>
+            <a href="Shopping.html">Shopping</a>
+            <a href="Categories.html">Categories</a>
+            <a href="Blogs.html">Blogs</a>
+            <a href="Contact Us.html">Contact us</a>
+            <a href="About us.html">About us</a>
+            </nav>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+            <div class="profile-menu">
+                <button class="profile-toggle" onclick="toggleDropdown()"><img src="Images/Frame 30485.png" alt="Profile" class="icon profile" /></button>
+                    <div class="dropdown-list" id="dropdownList">
+                      <h1>My Account</h1><hr>
+                      <a href="Personal Information.html">Personal Information</a>
+                        <a href="My Order.html">My order</a>
+                        <a href="Tracking Order.html">Tracking order</a>
+                        <a href="Password Manager.html">Password Manager</a>
+                        <a href="Logout.html">Logout</a>
+                    </div>
+            </div>
+             <a href="Wishlist.html"><i class="fa-regular fa-heart"></i></a>
+            <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>             
+            <div class="header1">
+                <div class="bell" onclick="toggleNotification()">
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+            </div>
+            <div class="notification" id="notificationBox">
+              <div class="notification-header">
+                <h3>Order Updates</h3>
+                <span class="close" onclick="toggleNotification()">×</span>
+              </div>
+
+              <ul>
+                <li>Your order has been placed successfully! We'll notify you once it's out for delivery.</li>
+                <li>Good news! Your groceries are on the way. Track your delivery in real time.</li>
+                <li>Your order has been delivered. Thank you for shopping with us!</li>
+              </ul>
+            </div>
+
+            <div class="overlay" id="overlay" onclick="toggleNotification()"></div>
+        </div>
+
+    </header>
+
+    <!-- STEP INDICATOR -->
+<div class="steps">
+  <span class="active">Product card</span>
+  <span>Check out page</span>
+  <span>Payment page</span>
+</div>
+
+<div class="checkout-container">
+
+  <!-- LEFT: CART -->
+  <div class="cart">
+    <div class="cart-header">
+      <span>Product</span>
+      <span>Names</span>
+      <span>Quantity</span>
+      <span>Subtotal</span>
+    </div>
+
+    <!-- ITEM -->
+    <div class="cart-item">
+      <img src="Images/bhgu.png">
+      <p>Ashirvaad Attaas</p>
+      <div class="qty">
+        <button onclick="changeQty(0,-1)">-</button>
+        <span id="qty0">1</span>
+        <button onclick="changeQty(0,1)">+</button>
+      </div>
+      <strong>$200</strong>
+    </div>
+
+    <div class="cart-item">
+      <img src="Images/banana.png">
+      <p>Fresh Banana</p>
+      <div class="qty">
+        <button onclick="changeQty(1,-1)">-</button>
+        <span id="qty1">1</span>
+        <button onclick="changeQty(1,1)">+</button>
+      </div>
+      <strong>$14</strong>
+    </div>
+
+    <div class="cart-item">
+      <img src="Images/cabbage.png">
+      <p>Cabbage</p>
+      <div class="qty">
+        <button onclick="changeQty(2,-1)">-</button>
+        <span id="qty2">1</span>
+        <button onclick="changeQty(2,1)">+</button>
+      </div>
+      <strong>$134</strong>
+    </div>
+
+    <div class="cart-actions">
+      <input type="text" placeholder="Couponcode">
+      <button class="green">Apply coupon</button>
+      <a onclick="clearCart()">Clear Shopping cart</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: SUMMARY -->
+  <div class="summary">
+    <h3>Order Summary</h3>
+    <p>Items <span id="items">3</span></p>
+    <p>Subtotal <span id="subtotal">$348</span></p>
+    <p>Shipping <span>Rs.00.0</span></p>
+    <p>Taxes <span>Rs.00.0</span></p>
+    <p>Coupon Discount <span>$100</span></p>
+
+    <hr>
+
+    <h4>Total <span id="total">$248</span></h4>
+    <a href="Checkout.html"><button class="checkout-btn">Proceed to checkout</button></a>
+  </div>
+
+</div>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <!-- LEFT -->
+            <div class="footer-left">
+                <img src="Images/1eac1217-55f9-47c9-b7c1-fb018280bd68 1.png" class="logo" alt="Logo">
+            </div>
+            <div class="footer-left">
+                <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" class="logo" alt="Logo">
+                <p class="follow">Follow Us On :</p>
+                <div class="social">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+            <!-- COMPANY -->
+            <div class="footer-col">
+                <h4>company</h4>
+                <p>About us</p>
+                <p>Blog</p>
+                <p>Contact us</p>
+                <p>Career</p>
+            </div>
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="footer-col">
+                <h4>Customer service</h4>
+                <p>My Account</p>
+                <p>Track your order</p>
+                <p>Return</p>
+                <p>FAQ</p>
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="footer-col">
+                <h4>Our information</h4>
+                <p>Privacy</p>
+                <p>User terms & Conditions</p>
+                <p>Return Policy</p>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-col">
+                <h4>Contact info</h4>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street</p>
+                <p>Mumbai-001</p>
+            </div>
+        </div>
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2025 My market. All rights reserved.</p>
+            <p>Terms & Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.wishlist').forEach(heart => {
+            heart.addEventListener('click', () => {
+            heart.classList.toggle('active');
+            });
+        });
+    </script>
+        <script>
+            const toggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav-links');
+
+            toggle.onclick = () => {
+                nav.classList.toggle('active');
+            };
+        </script>
+       
+<script>
+    
+      function toggleDropdown() {
+  const dropdown = document.getElementById("dropdownList");
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Optional: Close dropdown when clicking outside
+document.addEventListener("click", function (event) {
+  const menu = document.querySelector(".profile-menu");
+  if (!menu.contains(event.target)) {
+    document.getElementById("dropdownList").style.display = "none";
+  }
+});
+</script>
+
+<script>
+    let prices = [200, 14, 134];
+let qty = [1, 1, 1];
+const discount = 100;
+
+function changeQty(i, change) {
+  qty[i] += change;
+  if (qty[i] < 1) qty[i] = 1;
+  document.getElementById(`qty${i}`).innerText = qty[i];
+  updateSummary();
+}
+
+function updateSummary() {
+  let subtotal = prices.reduce((s, p, i) => s + p * qty[i], 0);
+  document.getElementById("subtotal").innerText = `$${subtotal}`;
+  document.getElementById("total").innerText = `$${subtotal - discount}`;
+}
+
+function clearCart() {
+  qty = [0, 0, 0];
+  document.querySelectorAll(".cart-item").forEach(i => i.remove());
+  document.getElementById("subtotal").innerText = "$0";
+  document.getElementById("total").innerText = "$0";
+}
+
+</script>
+<script>
+  function toggleNotification() {
+  const box = document.getElementById("notificationBox");
+  const overlay = document.getElementById("overlay");
+
+  const isVisible = box.style.display === "block";
+
+  box.style.display = isVisible ? "none" : "block";
+  overlay.style.display = isVisible ? "none" : "block";
+}
+
+</script>
+</body>
+</html>

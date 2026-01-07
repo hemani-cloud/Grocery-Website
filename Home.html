@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Nunito Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+    * {
+  box-sizing: border-box;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+  background: #fff;
+}
+
+/* LOGO */
+.logo img {
+  width: 120px;
+}
+
+/* CENTER */
+.center {
+  flex: 1;
+  margin: 0 40px;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 50px 14px 20px;
+  border-radius: 40px;
+  border: none;
+  background: #57b957;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #fff;
+}
+
+.search-box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #57b957;
+  padding: 8px;
+  border-radius: 50%;
+}
+.profile-menu {
+  position: relative;
+  display: inline-block;
+  
+}
+
+.profile-toggle {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.profile-toggle img{
+    width: 80px;
+}
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 30px;
+  background-color: #4caf50;
+  color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 300px;
+  z-index: 1000;
+}
+
+.dropdown-list a {
+  display: block;
+  font-size: 1.5rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color:white;
+  border-bottom: 1px solid #eee;
+}
+/* MENU */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.menu a.active {
+  color: #57b957;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.right i {
+  font-size: 20px;
+  cursor: pointer;
+}
+.header1 {
+  padding: 20px;
+  text-align: right;
+}
+
+/* BELL */
+.bell {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* NOTIFICATION BOX */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 550px;
+  background: #4CAF50;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 1001;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification ul {
+  margin-top: 15px;
+}
+
+.notification li {
+  margin-bottom: 10px;
+}
+
+/* CLOSE BUTTON */
+.close {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: none;
+  z-index: 1000;
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .center {
+    margin: 20px 0;
+  }
+}
+.hero {
+  height: 50vh;
+  background: 
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.2)
+    ),
+    url("Images/hero-image.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+/* CONTENT */
+.hero-content {
+  max-width: 650px;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero-content h2 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 520px;
+}
+
+/* ACTIONS */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.shop-btn {
+  background: #55b04f;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shop-btn span {
+  font-size: 18px;
+}
+
+.enquiry-link {
+  color: #f5c400;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    padding: 0 30px;
+    height: auto;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.rating-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* AVATARS */
+.avatars {
+  display: flex;
+  align-items: center;
+}
+
+.avatars img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  margin-left: -14px;
+}
+
+.avatars img:first-child {
+  margin-left: 0;
+}
+
+/* PLUS */
+.avatar-plus {
+  width: 48px;
+  height: 48px;
+  background: #f5b400;
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-left: -14px;
+  border: 3px solid #fff;
+}
+
+/* TEXT */
+.rating-text h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.rating-text p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .avatars img,
+  .avatar-plus {
+    width: 40px;
+    height: 40px;
+  }
+}
+.why-choose {
+  text-align: center;
+}
+
+.why-choose h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #f59e0b; /* orange */
+  margin-bottom: 50px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+  width: 250px;
+  height: 260px;
+  background: #f7f7f7;
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 10px 20px grey;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* ICON */
+.icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1.5px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* TEXT */
+.card p {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .card {
+    width: 200px;
+    height: 250px;
+  }
+}
+.categories {
+  text-align: center;
+}
+
+.categories h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 50px;
+}
+
+/* CATEGORY LIST */
+.category-list {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+}
+
+/* ITEM */
+.category-item {
+  text-align: center;
+}
+
+.category-item img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category-item img:hover {
+  transform: scale(1.05);
+}
+
+.category-item p {
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .category-list {
+    gap: 30px;
+  }
+
+  .category-item img {
+    width: 130px;
+    height: 130px;
+  }
+}
+.deals {
+  text-align: center;
+}
+
+.deals h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 50px;
+}
+
+/* CONTAINER */
+.deals-container {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.deal-card {
+  max-width: 520px;
+  text-align: center;
+}
+
+.deal-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 40px;
+}
+
+.deal-card p {
+  margin: 25px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* BUTTON */
+.deal-card button {
+  background: #2fb62f;
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.deal-card button:hover {
+  background: #249b24;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .deals-container {
+    gap: 50px;
+  }
+
+  .deal-card img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 40px 20px;
+  }
+
+  .deal-card img {
+    height: 200px;
+  }
+}
+/* SECTION */
+.featured {
+  text-align: center;
+}
+
+.featured h2 {
+  color: #f59e0b;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.product-card {
+  width: 300px;
+  background: #f1f1f1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* IMAGE */
+.image-box {
+  position: relative;
+}
+
+.image-box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #c6e83a;
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 6px;
+  line-height: 1.1;
+}
+
+/* Heart icon */
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 22px;
+  color: #2fb62f;
+  cursor: pointer;
+}
+
+/* Red mark (dot) */
+.wishlist::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  display: none;
+}
+
+/* Show red mark when active */
+.wishlist.active::after {
+  display: block;
+}
+
+
+
+/* INFO */
+.product-info {
+  padding: 15px;
+  text-align: left;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category {
+  color: #2fb62f;
+  font-weight: 700;
+}
+
+.rating {
+  color: #000;
+  font-weight: 600;
+}
+
+.rating i {
+  color: gold;
+}
+
+.product-info h4 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.weight {
+  color: #777;
+  font-size: 14px;
+}
+
+/* BOTTOM */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.add-btn {
+  background: #fff;
+  border: 1.5px solid #000;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-btn i {
+  color: #ff004f;
+  margin-left: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .products {
+    gap: 40px;
+  }
+}
+.faq-section {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* FAQ ITEM */
+.faq-item {
+  border: 1px solid #f2e6d8;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  transition: 0.3s;
+}
+
+/* QUESTION */
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ICON */
+.faq-question i {
+  transition: transform 0.3s ease;
+}
+
+/* ANSWER */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 15px;
+  color: #555;
+  margin-top: 0;
+  transition: max-height 0.35s ease, margin-top 0.35s ease;
+}
+
+/* ACTIVE */
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  margin-top: 14px;
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .faq-question {
+    font-size: 15px;
+  }
+}
+/* FOOTER */
+.footer {
+  background: #f7a400;
+  color: #000;
+  padding: 40px 60px 20px;
+}
+
+/* TOP */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* LEFT */
+.footer-left {
+  max-width: 220px;
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: 15px;
+}
+
+.follow {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* SOCIAL */
+.social {
+  display: flex;
+  gap: 12px;
+}
+
+.social i {
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* COLUMNS */
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.footer-col p {
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-top {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-left {
+    align-items: center;
+  }
+
+  .social {
+    justify-content: center;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" alt="The Market">
+        </div>
+
+        <!-- CENTER -->
+        <div class="center">
+            <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <nav class="menu">
+            <a href="Home.html" class="active">Home</a>
+            <a href="Shopping.html">Shopping</a>
+            <a href="Categories.html">Categories</a>
+            <a href="Blogs.html">Blogs</a>
+            <a href="Contact Us.html">Contact us</a>
+            <a href="About us.html">About us</a>
+            </nav>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+            <div class="profile-menu">
+                <button class="profile-toggle" onclick="toggleDropdown()"><img src="Images/Frame 30485.png" alt="Profile" class="icon profile" /></button>
+                    <div class="dropdown-list" id="dropdownList">
+                      <h1>My Account</h1><hr>
+                      <a href="Personal Information.html">Personal Information</a>
+                        <a href="My Order.html">My order</a>
+                        <a href="Tracking Order.html">Tracking order</a>
+                        <a href="Password Manager.html">Password Manager</a>
+                        <a href="Logout.html">Logout</a>
+                    </div>
+            </div>
+              <a href="Wishlist.html"><i class="fa-regular fa-heart"></i></a>
+            <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>             
+            <div class="header1">
+                <div class="bell" onclick="toggleNotification()">
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+            </div>
+            <div class="notification" id="notificationBox">
+              <div class="notification-header">
+                <h3>Order Updates</h3>
+                <span class="close" onclick="toggleNotification()">×</span>
+              </div>
+
+              <ul>
+                <li>Your order has been placed successfully! We'll notify you once it's out for delivery.</li>
+                <li>Good news! Your groceries are on the way. Track your delivery in real time.</li>
+                <li>Your order has been delivered. Thank you for shopping with us!</li>
+              </ul>
+            </div>
+
+            <div class="overlay" id="overlay" onclick="toggleNotification()"></div>
+        </div>
+
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore Fresh & Healthy</h1>
+            <h2>Convenience and Trust your way</h2>
+
+            <p>
+            Your trusted online grocery store for quick, easy,
+            and reliable shopping—freshness delivered within hours.
+            </p>
+
+            <div class="hero-actions">
+            <button class="shop-btn">
+                Shop now <span>→</span>
+            </button>
+
+            <a href="Enquiry.html" class="enquiry-link">Enquiry</a>
+            </div>
+        </div>
+    </section>
+     <div class="rating-wrapper">
+        <div class="avatars">
+            <img src="Images/08b402bf624687487462b9b51635744640d5f200.jpg" alt="user">
+            <img src="Images/e80b86f2768775d3752046de2e1de2d86e89f176.jpg" alt="user">
+            <img src="Images/19a4c6247d8d08000269a9dc1a2ce5dc5e2291f6.jpg" alt="user">
+            <img src="Images/7a678c97934f583d47e3d0b96ea23fbee73c63c1.jpg" alt="user">
+
+            <div class="avatar-plus">+</div>
+        </div>
+        <div class="rating-text">
+            <h4>4.9k Ratings+</h4>
+            <p>Trusted by 50k customers</p>
+        </div>
+    </div>
+    <section class="why-choose">
+        <h2>Why Choose Us!</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">
+                    <img src="Images/ChatGPT Image Aug 18, 2025, 01_07_22 PM 1.png" alt="Fresh">
+                </div>
+                <p>Fresh & Handpicked</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <img src="Images/Man traveler walking in the city carry a suitcase… 1.png" alt="Delivery">
+                </div>
+                <p>Fast & Reliable Delivery</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <img src="Images/Illustration_isometric_concept__Safety_of_online_-removebg-preview (1) 2.png" alt="Affordable">
+                </div>
+                <p>Affordable Prices</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <img src="Images/58e00aaf-9d42-4a7f-a520-1d56226a063a-removebg-preview 1.png" alt="Variety">
+                </div>
+                <p>Wide Variety</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <img src="Images/f7e828a3-1c78-4191-8c06-7fdc3a19940b-removebg-preview 1.png" alt="Quality">
+                </div>
+                <p>Quality & Trust</p>
+            </div>
+        </div>
+    </section>
+    <section class="categories">
+        <h2>Categories</h2>
+        <div class="category-list">
+            <div class="category-item">
+                <img src="Images/Group 30670.png" alt="Vegetables">
+                <p>Vegtables</p>
+            </div>
+            <div class="category-item">
+                <img src="Images/Group 30671.png" alt="Fruits">
+                <p>Fresh fruits</p>
+            </div>
+            <div class="category-item">
+                <img src="Images/Group 30672.png" alt="Milk & Egg">
+                <p>Milk&eg</p>
+            </div>
+            <div class="category-item">
+                <img src="Images/Group 30673.png" alt="Dry Fruits">
+                <p>Dry fruits</p>
+            </div>
+            <div class="category-item">
+                <img src="Images/Group 30674.png" alt="House Hold">
+                <p>House hold</p>
+            </div>
+        </div>
+    </section>
+     <section class="deals">
+        <h2>Deals flat 25% off</h2>
+
+        <div class="deals-container">
+
+            <div class="deal-card">
+                <img src="Images/istockphoto-1015771620-612x612.png" alt="Fresh vegetables">
+                <p>Fresh vegtables have 25% OFF</p>
+                <button>Shop now</button>
+            </div>
+
+            <!-- Right Card -->
+            <div class="deal-card">
+                <img src="Images/istockphoto-1015771620-612x612-1.png" alt="Fresh fruits">
+                <p>Fresh fruits&nbsp; have 25% OFF</p>
+                <button>Shop now</button>
+            </div>
+
+        </div>
+    </section>
+    <section class="featured">
+  <h2>Featured products</h2>
+
+  <div class="products">
+
+    <!-- Product Card -->
+    <div class="product-card">
+      <div class="image-box">
+        <span class="discount">20%<br>off</span>
+        <i class="fa-regular fa-heart wishlist"></i>
+        <img src="Images/istockphoto-177385867-612x612-removebg-preview.png" alt="Strawberry">
+      </div>
+
+      <div class="product-info">
+        <div class="top-row">
+          <span class="category">Fruits</span>
+          <span class="rating">
+            <i class="fa-solid fa-star"></i> 4.5
+          </span>
+        </div>
+
+        <h4>Fresh Strawberry</h4>
+        <p class="weight">500g</p>
+
+        <div class="bottom-row">
+          <span class="price">$56</span>
+          <button class="add-btn">
+            Add <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Card -->
+    <div class="product-card">
+      <div class="image-box">
+        <span class="discount">20%<br>off</span>
+        <i class="far fa-heart wishlist"></i>
+        <img src="Images/istockphoto-177385867-612x612-removebg-preview-1.png" alt="Vegetables">
+      </div>
+
+      <div class="product-info">
+        <div class="top-row">
+          <span class="category">Vegetables</span>
+          <span class="rating">
+            <i class="fa-solid fa-star"></i> 4.5
+          </span>
+        </div>
+
+        <h4>Fresh combo</h4>
+        <p class="weight">500g</p>
+
+        <div class="bottom-row">
+          <span class="price">$56</span>
+          <button class="add-btn">
+            Add <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Card -->
+    <div class="product-card">
+      <div class="image-box">
+        <span class="discount">20%<br>off</span>
+        <i class="far fa-heart wishlist"></i>
+        <img src="Images/istockphoto-177385867-612x612-removebg-preview-2.png" alt="Lemon">
+      </div>
+
+      <div class="product-info">
+        <div class="top-row">
+          <span class="category">Fruits</span>
+          <span class="rating">
+            <i class="fa-solid fa-star"></i> 4.5
+          </span>
+        </div>
+
+        <h4>Fresh lemon</h4>
+        <p class="weight">500g</p>
+
+        <div class="bottom-row">
+          <span class="price">$56</span>
+          <button class="add-btn">
+            Add <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="faq-section">
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <span>1.) Do you offer free delivery?</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Yes, we offer free standard delivery on all orders above ₹5,000. Express and scheduled delivery options are also available at checkout.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <span>2.) How long will it take to receive my order?</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Delivery times vary based on your location and the product availability. Most orders are delivered within 5–10 business days. Custom-made items may take longer.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <span>3.) Can I return or exchange grocery after purchase?</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      Yes, you can return eligible items within 7 days of delivery. Items must be unused and in original condition. Please check our Return Policy for details.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <span>4.) How can I contact customer support?</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      You can reach us via live chat, email at support@furnishop.com, or call our helpline at 1800-123-4567 (Mon–Sat, 10 AM – 6 PM).
+    </div>
+  </div>
+</section>
+ <footer class="footer">
+        <div class="footer-top">
+            <!-- LEFT -->
+            <div class="footer-left">
+                <img src="Images/1eac1217-55f9-47c9-b7c1-fb018280bd68 1.png" class="logo" alt="Logo">
+            </div>
+            <div class="footer-left">
+                <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" class="logo" alt="Logo">
+                <p class="follow">Follow Us On :</p>
+                <div class="social">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+
+            <!-- COMPANY -->
+            <div class="footer-col">
+                <h4>company</h4>
+                <p>About us</p>
+                <p>Blog</p>
+                <p>Contact us</p>
+                <p>Career</p>
+            </div>
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="footer-col">
+                <h4>Customer service</h4>
+                <p>My Account</p>
+                <p>Track your order</p>
+                <p>Return</p>
+                <p>FAQ</p>
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="footer-col">
+                <h4>Our information</h4>
+                <p>Privacy</p>
+                <p>User terms & Conditions</p>
+                <p>Return Policy</p>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-col">
+                <h4>Contact info</h4>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street</p>
+                <p>Mumbai-001</p>
+            </div>
+        </div>
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2025 My market. All rights reserved.</p>
+            <p>Terms & Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+
+            faqItems.forEach(i => {
+                if (i !== item) i.classList.remove('active');
+            });
+
+            item.classList.toggle('active');
+            });
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.wishlist').forEach(heart => {
+            heart.addEventListener('click', () => {
+            heart.classList.toggle('active');
+            });
+        });
+    </script>
+        <script>
+            const toggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav-links');
+
+            toggle.onclick = () => {
+                nav.classList.toggle('active');
+            };
+        </script>
+        <script>
+    
+      function toggleDropdown() {
+  const dropdown = document.getElementById("dropdownList");
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Optional: Close dropdown when clicking outside
+document.addEventListener("click", function (event) {
+  const menu = document.querySelector(".profile-menu");
+  if (!menu.contains(event.target)) {
+    document.getElementById("dropdownList").style.display = "none";
+  }
+});
+</script>
+<script>
+  function toggleNotification() {
+  const box = document.getElementById("notificationBox");
+  const overlay = document.getElementById("overlay");
+
+  const isVisible = box.style.display === "block";
+
+  box.style.display = isVisible ? "none" : "block";
+  overlay.style.display = isVisible ? "none" : "block";
+}
+
+</script>
+</body>
+</html>

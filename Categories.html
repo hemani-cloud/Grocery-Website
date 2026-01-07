@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Nunito Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+      * {
+  box-sizing: border-box;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+  background: #fff;
+}
+
+/* LOGO */
+.logo img {
+  width: 120px;
+}
+
+/* CENTER */
+.center {
+  flex: 1;
+  margin: 0 40px;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 50px 14px 20px;
+  border-radius: 40px;
+  border: none;
+  background: #57b957;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #fff;
+}
+
+.search-box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #57b957;
+  padding: 8px;
+  border-radius: 50%;
+}
+.profile-menu {
+  position: relative;
+  display: inline-block;
+  
+}
+
+.profile-toggle {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.profile-toggle img{
+    width: 80px;
+}
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 30px;
+  background-color: #4caf50;
+  color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 300px;
+  z-index: 1000;
+}
+
+.dropdown-list a {
+  display: block;
+  font-size: 1.5rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color:white;
+  border-bottom: 1px solid #eee;
+}
+/* MENU */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.menu a.active {
+  color: #57b957;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.right i {
+  font-size: 20px;
+  cursor: pointer;
+}
+.header1 {
+  padding: 20px;
+  text-align: right;
+}
+
+/* BELL */
+.bell {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* NOTIFICATION BOX */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 550px;
+  background: #4CAF50;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 1001;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification ul {
+  margin-top: 15px;
+}
+
+.notification li {
+  margin-bottom: 10px;
+}
+
+/* CLOSE BUTTON */
+.close {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: none;
+  z-index: 1000;
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .center {
+    margin: 20px 0;
+  }
+}
+
+.layout {
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  padding: 15px;
+}
+
+/* FILTER BUTTON */
+.filter-btn {
+  width: 100%;
+  padding: 20px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  font-size: 2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* IMAGE */
+.filter-image img {
+  width: 100%;
+  height: 1020px;
+  object-fit: cover;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+/* DROPDOWN */
+.filter-dropdown {
+  display: none;
+  margin-top: 15px;
+  background: #4caf50;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.filter-dropdown label {
+  display: block;
+  margin-bottom: 30px;
+  font-size: 1.3rem;
+}
+.filter-dropdown h4{
+     display: block;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+.filter-dropdown hr {
+  margin: 12px 0;
+  border: none;
+  height: 1px;
+  background: #eee;
+}
+.submit-btn{
+    background-color: white;
+    color: black;
+    font-size: 1.5rem;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+
+.title {
+  margin-bottom: 20px;
+}
+
+/* ROW */
+.card-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: hidden;      /* hide extra cards */
+  cursor: grab;
+  user-select: none;
+}
+
+/* CARD */
+.card {
+  min-width: calc(33.333% - 14px); /* only 3 visible */
+  background: #fff;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 5px 12px rgba(0,0,0,.15);
+}
+
+/* BADGES */
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #c6f000;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: green;
+  font-size: 20px;
+}
+
+/* IMAGE */
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+/* BODY */
+.card-body {
+  background: #eee;
+  padding: 15px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category {
+  color: green;
+}
+
+.rating {
+  color: gold;
+}
+
+h4 {
+  margin: 8px 0 4px;
+}
+
+p {
+  font-size: 14px;
+  color: #777;
+}
+
+button {
+  border: 1px solid #333;
+  background: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.card-row:active {
+  cursor: grabbing;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 200px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER */
+.footer {
+  background: #f7a400;
+color: black;
+  padding: 40px 60px 20px;
+}
+
+/* TOP */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* LEFT */
+.footer-left {
+  max-width: 220px;
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: 15px;
+}
+
+.follow {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* SOCIAL */
+.social {
+  display: flex;
+  gap: 12px;
+}
+
+.social i {
+  background: #fff;
+  color:black;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* COLUMNS */
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.footer-col p {
+    color: #000;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  text-align: center;
+  color:black;
+  margin-top: 30px;
+  font-size: 1.2rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-top {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-left {
+    align-items: center;
+  }
+
+  .social {
+    justify-content: center;
+  }
+}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" alt="The Market">
+        </div>
+
+        <!-- CENTER -->
+        <div class="center">
+            <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <nav class="menu">
+            <a href="Home.html">Home</a>
+            <a href="Shopping.html">Shopping</a>
+            <a href="Categories.html" class="active">Categories</a>
+            <a href="Blogs.html">Blogs</a>
+            <a href="Contact Us.html">Contact us</a>
+            <a href="About us.html">About us</a>
+            </nav>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+            <div class="profile-menu">
+                <button class="profile-toggle" onclick="toggleDropdown()"><img src="Images/Frame 30485.png" alt="Profile" class="icon profile" /></button>
+                    <div class="dropdown-list" id="dropdownList">
+                      <h1>My Account</h1><hr>
+                      <a href="Personal Information.html">Personal Information</a>
+                        <a href="My Order.html">My order</a>
+                        <a href="Tracking Order.html">Tracking order</a>
+                        <a href="Password Manager.html">Password Manager</a>
+                        <a href="Logout.html">Logout</a>
+                    </div>
+            </div>
+              <a href="Wishlist.html"><i class="fa-regular fa-heart"></i></a>
+            <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>          
+            <div class="header1">
+                <div class="bell" onclick="toggleNotification()">
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+            </div>
+            <div class="notification" id="notificationBox">
+              <div class="notification-header">
+                <h3>Order Updates</h3>
+                <span class="close" onclick="toggleNotification()">×</span>
+              </div>
+
+              <ul>
+                <li>Your order has been placed successfully! We'll notify you once it's out for delivery.</li>
+                <li>Good news! Your groceries are on the way. Track your delivery in real time.</li>
+                <li>Your order has been delivered. Thank you for shopping with us!</li>
+              </ul>
+            </div>
+
+            <div class="overlay" id="overlay" onclick="toggleNotification()"></div>
+        </div>
+
+    </header>
+
+    <div class="layout">
+
+        <!-- FILTER SIDEBAR -->
+        <div class="sidebar">
+
+            <!-- FILTER BUTTON -->
+            <button class="filter-btn" id="filterBtn">
+                Filter <span>⌄</span>
+            </button>
+
+            <!-- IMAGE (DEFAULT VIEW) -->
+            <div class="filter-image" id="filterImage">
+                <img src="Images/Frame 30678.png" alt="Shop">
+            </div>
+
+            <!-- DROPDOWN (HIDDEN INITIALLY) -->
+            <div class="filter-dropdown" id="filterDropdown">
+                <h4>Types of products</h4>
+
+                <label><input type="checkbox"> Groceries</label>
+                <label><input type="checkbox"> Fresh Fruits</label>
+                <label><input type="checkbox"> Milk & Egg</label>
+                <label><input type="checkbox"> Bakery</label>
+                <label><input type="checkbox"> Vegetables</label>
+                <label><input type="checkbox"> Snacks</label>
+
+                <h4>Special offer</h4>
+
+                <label><input type="radio"> Discount</label>
+                <label><input type="radio"> Last minute-deals</label>
+                <label><input type="radio"> All-inclusive</label>
+
+                
+                <h4>Prices Section</h4>
+
+                <label><input type="radio"> Low to High</label>
+                <label><input type="radio"> High to Low</label>
+                <label><input type="radio"> 2500 & Below</label>
+
+                
+                <h4>Ratings</h4>
+
+                <label><input type="radio"> 5 Star </label>
+                <label><input type="radio"> 4 star & Above</label>
+                
+                <a href="grocery.html"><button class="submit-btn">submit</button></a>
+            </div>
+
+
+        </div>
+
+    <!-- MAIN CONTENT -->
+        <main class="content">
+            <h2 class="title">Categories</h2>
+            <div class="card-row draggable">
+
+            <!-- CARD 1 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/bhgu.png" alt="Banana">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Grocery</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Aashirvad Attaa</h4>
+                    <p>1g</p>
+                    <div class="row">
+                        <strong>$200</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/cabbage.png" alt="Chocolate">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Vegetables</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>cabbage</h4>
+                    <p>750g</p>
+                    <div class="row">
+                        <strong>$134</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/Fortune-Besan.png" alt="Onion">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Grocery</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Fortune-oil</h4>
+                    <p>750g</p>
+                    <div class="row">
+                        <strong>$304</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/grapes.webp" alt="Apple">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Fruits</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Green Grapes</h4>
+                    <p>250g</p>
+                    <div class="row">
+                        <strong>$254</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/carrot.webp" alt="Oil">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Vegetables</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Carrot</h4>
+                    <p>250g</p>
+                    <div class="row">
+                        <strong>$54</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+            </div>  
+            
+            <div class="card-row draggable">
+
+            <!-- CARD 1 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/banana.png" alt="Banana">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Fruits</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Banana</h4>
+                    <p>500g</p>
+                    <div class="row">
+                        <strong>$14</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/choc.png" alt="Chocolate">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Snacks & Sweets</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Box of Chocolate</h4>
+                    <p>750g</p>
+                    <div class="row">
+                        <strong>$234</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/29.png" alt="Onion">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Vegetables</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Red Onion</h4>
+                    <p>750g</p>
+                    <div class="row">
+                        <strong>$114</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/kk.png" alt="Apple">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Fruits</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Green Apple</h4>
+                    <p>250g</p>
+                    <div class="row">
+                        <strong>$320</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/Tomato.webp" alt="Oil">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Vegetables</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Fresh Tomato</h4>
+                    <p>1kg</p>
+                    <div class="row">
+                        <strong>$14</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+            </div>  
+
+              <div class="card-row draggable">
+
+            <!-- CARD 1 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/29.png" alt="Banana">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Vegetables</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Red Onion</h4>
+                    <p>750g</p>
+                    <div class="row">
+                        <strong>$114</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/Double-Horse-Puttupodi-White.png" alt="Chocolate">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Grocery</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Rice Flour</h4>
+                    <p>500g</p>
+                    <div class="row">
+                        <strong>$332</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/3.png" alt="Onion">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Fruits</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Pomegranate</h4>
+                    <p>1kg</p>
+                    <div class="row">
+                        <strong>$114</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/6.png" alt="Apple">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Fruits</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Dragon fruit</h4>
+                    <p>730g</p>
+                    <div class="row">
+                        <strong>$536</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5 (hidden initially) -->
+                <div class="card">
+                    <span class="discount">20% off</span>
+                    <span class="heart">♡</span>
+
+                    <img src="Images/cashew.webp" alt="Oil">
+
+                    <div class="card-body">
+                    <div class="row">
+                        <span class="category">Grocery</span>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <h4>Cashew</h4>
+                    <p>250g</p>
+                    <div class="row">
+                        <strong>$144</strong>
+                        <button>Add 🛒</button>
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+ <footer class="footer">
+        <div class="footer-top">
+            <!-- LEFT -->
+            <div class="footer-left">
+                <img src="Images/1eac1217-55f9-47c9-b7c1-fb018280bd68 1.png" class="logo" alt="Logo">
+            </div>
+            <div class="footer-left">
+                <img src="Images/f06d4fb4-1a3e-4229-b142-3185452f8a6a-removebg-preview 1.png" class="logo" alt="Logo">
+                <p class="follow">Follow Us On :</p>
+                <div class="social">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+
+            <!-- COMPANY -->
+            <div class="footer-col">
+                <h4>company</h4>
+                <p>About us</p>
+                <p>Blog</p>
+                <p>Contact us</p>
+                <p>Career</p>
+            </div>
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="footer-col">
+                <h4>Customer service</h4>
+                <p>My Account</p>
+                <p>Track your order</p>
+                <p>Return</p>
+                <p>FAQ</p>
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="footer-col">
+                <h4>Our information</h4>
+                <p>Privacy</p>
+                <p>User terms & Conditions</p>
+                <p>Return Policy</p>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-col">
+                <h4>Contact info</h4>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street</p>
+                <p>Mumbai-001</p>
+            </div>
+        </div>
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2025 My market. All rights reserved.</p>
+            <p>Terms & Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+
+            faqItems.forEach(i => {
+                if (i !== item) i.classList.remove('active');
+            });
+
+            item.classList.toggle('active');
+            });
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.wishlist').forEach(heart => {
+            heart.addEventListener('click', () => {
+            heart.classList.toggle('active');
+            });
+        });
+    </script>
+        <script>
+            const toggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav-links');
+
+            toggle.onclick = () => {
+                nav.classList.toggle('active');
+            };
+        </script>
+<script>
+    
+      function toggleDropdown() {
+  const dropdown = document.getElementById("dropdownList");
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Optional: Close dropdown when clicking outside
+document.addEventListener("click", function (event) {
+  const menu = document.querySelector(".profile-menu");
+  if (!menu.contains(event.target)) {
+    document.getElementById("dropdownList").style.display = "none";
+  }
+});
+</script>
+<script>
+ document.querySelectorAll('.draggable').forEach(slider => {
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  slider.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+  });
+
+  slider.addEventListener('mouseleave', () => {
+    isDown = false;
+  });
+
+  slider.addEventListener('mouseup', () => {
+    isDown = false;
+  });
+
+  slider.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 2; // drag speed
+    slider.scrollLeft = scrollLeft - walk;
+  });
+});
+
+</script>
+<script>
+    const filterBtn = document.getElementById('filterBtn');
+const filterImage = document.getElementById('filterImage');
+const filterDropdown = document.getElementById('filterDropdown');
+
+let isOpen = false;
+
+filterBtn.addEventListener('click', () => {
+  isOpen = !isOpen;
+
+  if (isOpen) {
+    filterImage.style.display = 'none';
+    filterDropdown.style.display = 'block';
+    filterBtn.style.display='none';
+  } else {
+    filterDropdown.style.display = 'none';
+    filterImage.style.display = 'block';
+  }
+});
+
+</script>
+<script>
+  function toggleNotification() {
+  const box = document.getElementById("notificationBox");
+  const overlay = document.getElementById("overlay");
+
+  const isVisible = box.style.display === "block";
+
+  box.style.display = isVisible ? "none" : "block";
+  overlay.style.display = isVisible ? "none" : "block";
+}
+
+</script>
+</body>
+</html>
